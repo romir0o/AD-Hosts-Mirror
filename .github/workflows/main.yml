@@ -24,7 +24,7 @@ jobs:
           # -f: упасть с ошибкой, если сайт вернул 404/500 (чтобы не затереть файл ошибкой)
           # -L: следовать за редиректами
           # -o: куда и под каким именем сохранить файл в репозитории
-          curl -f -L "https://schakal.hopto.org/hosts/hosts.txt" -o data/schakal_hosts.txt
+          curl -f -L "https://schakal.hopto.org/hosts.txt" -o data/schakal_hosts.txt
 
       - name: Commit and push if changed
         run: |
