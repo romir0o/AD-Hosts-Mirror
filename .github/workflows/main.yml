@@ -1,0 +1,40 @@
+name: Download External File
+
+on:
+  # Запуск по расписанию (в примере — каждые 6 часов)
+  schedule:
+    - cron: '0 */24 * * *'
+  # Возможность запустить вручную через вкладку Actions
+  workflow_dispatch:
+
+# Права на запись в репозиторий обязательны для коммита
+permissions:
+  contents: write
+
+jobs:
+  download-and-commit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download file
+        run: |
+          # -f: упасть с ошибкой, если сайт вернул 404/500 (чтобы не затереть файл ошибкой)
+          # -L: следовать за редиректами
+          # -o: куда и под каким именем сохранить файл в репозитории
+          curl -f -L "https://schakal.ru/hosts/hosts.txt" -o data/file.txt
+
+      - name: Commit and push if changed
+        run: |
+          git config --local user.email "github-actions[bot]@https://github.com"
+          git config --local user.name "github-actions[bot]"
+          git add data/file.txt
+          # Проверяем, есть ли изменения, чтобы не плодить пустые коммиты
+          if ! git diff --staged --quiet; then
+            git commit -m "Update file.txt"
+            git push
+          else
+            echo "No changes to commit"
+          fi
