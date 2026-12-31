@@ -3,7 +3,7 @@ name: Download External File
 on:
   # Запуск по расписанию (в примере — каждые 6 часов)
   schedule:
-    - cron: '0 */24 * * *'
+    - cron: '0 */6 * * *'
   # Возможность запустить вручную через вкладку Actions
   workflow_dispatch:
 
