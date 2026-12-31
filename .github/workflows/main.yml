@@ -24,16 +24,16 @@ jobs:
           # -f: упасть с ошибкой, если сайт вернул 404/500 (чтобы не затереть файл ошибкой)
           # -L: следовать за редиректами
           # -o: куда и под каким именем сохранить файл в репозитории
-          curl -f -L "https://schakal.hopto.org/hosts.txt" -o data/schakal_hosts.txt
+          curl -f -L "https://adaway.org/hosts.txt" -o data/schakal_hosts.txt
 
       - name: Commit and push if changed
         run: |
           git config --local user.email "github-actions[bot]@https://github.com"
           git config --local user.name "github-actions[bot]"
-          git add data/file.txt
+          git add data/schakal_hosts.txt
           # Проверяем, есть ли изменения, чтобы не плодить пустые коммиты
           if ! git diff --staged --quiet; then
-            git commit -m "Update file.txt"
+            git commit -m "Update schakal_hosts.txt"
             git push
           else
             echo "No changes to commit"
